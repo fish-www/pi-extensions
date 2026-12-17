@@ -1,0 +1,25 @@
+{
+	"name": "telegram-ask-user",
+	"private": true,
+	"type": "module",
+	"keywords": [
+		"pi-package"
+	],
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"scripts": {
+		"typecheck": "tsc -p ../../tsconfig.json",
+		"test": "node --test bridge.test.mjs"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": ">=1.0.0",
+		"@juicesharp/rpiv-ask-user-question": "2.16.0",
+		"@llblab/pi-telegram": "0.66.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-coding-agent": "1.10.0"
+	}
+}
