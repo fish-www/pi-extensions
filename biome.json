@@ -1,0 +1,5 @@
+{
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"formatter": { "enabled": true, "lineWidth": 110 },
+	"linter": { "enabled": true, "rules": { "recommended": true } }
+}
