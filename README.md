@@ -1,6 +1,10 @@
 # Pi 本地扩展
 
 `packages/` 下每个目录是独立的 Pi 包。Pi 直接加载 TypeScript，无需构建。
+
+- [compaction](packages/compaction/)：为自动压缩和 `/compact` 指定模型或补充提示。
+- [telegram-ask-user](packages/telegram-ask-user/)：在 Telegram 回答 Pi 终端的选择题。
+
 使用 Node.js 26 和 pnpm 12，在仓库根目录运行：
 
 ```sh

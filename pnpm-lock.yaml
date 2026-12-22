@@ -195,6 +195,12 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/compaction:
+    devDependencies:
+      '@earendil-works/pi-coding-agent':
+        specifier: 1.10.0
+        version: 1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(ws@8.23.2)
+
   packages/telegram-ask-user:
     devDependencies:
       '@earendil-works/pi-coding-agent':
