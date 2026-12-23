@@ -14,4 +14,13 @@ pnpm check
 pnpm test
 ```
 
-安装开发依赖不会启用扩展。按各包 README 准备宿主依赖，再用 `pi install /绝对路径/包目录` 安装。不要同时从工作区和 Pi 自动发现目录加载同一扩展。离线测试不验证实际外部服务。
+安装开发依赖不会启用扩展。按各包 README 准备宿主依赖，并把两个包声明到
+`~/.pi/agent/settings.json` 的 `packages` 列表。`chezmoi apply` 已包含该声明；手动配置时从仓库根目录运行：
+
+```sh
+pi install "$PWD/packages/compaction"
+pi install "$PWD/packages/telegram-ask-user"
+```
+
+本地路径包不会被 Pi 安装或修改，依赖树由各包维护。声明存在时重启 Pi 即加载，无需再次安装。
+不要再从 `~/.pi/agent/extensions/` 等自动发现目录加载同一扩展。离线测试不验证实际外部服务。
