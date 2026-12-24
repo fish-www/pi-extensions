@@ -4,6 +4,7 @@
 
 - [compaction](packages/compaction/)：为自动压缩和 `/compact` 指定模型或补充提示。
 - [telegram-ask-user](packages/telegram-ask-user/)：在 Telegram 回答 Pi 终端的选择题。
+- [qwen-usage](packages/qwen-usage/)：查询并显示 Qwen Token Plan 个人计划额度。
 
 使用 Node.js 26 和 pnpm 12，在仓库根目录运行：
 
@@ -14,12 +15,13 @@ pnpm check
 pnpm test
 ```
 
-安装开发依赖不会启用扩展。按各包 README 准备宿主依赖，并把两个包声明到
+安装开发依赖不会启用扩展。按各包 README 准备宿主依赖，并把需要使用的包声明到
 `~/.pi/agent/settings.json` 的 `packages` 列表。`chezmoi apply` 已包含该声明；手动配置时从仓库根目录运行：
 
 ```sh
 pi install "$PWD/packages/compaction"
 pi install "$PWD/packages/telegram-ask-user"
+pi install "$PWD/packages/qwen-usage"
 ```
 
 本地路径包不会被 Pi 安装或修改，依赖树由各包维护。声明存在时重启 Pi 即加载，无需再次安装。

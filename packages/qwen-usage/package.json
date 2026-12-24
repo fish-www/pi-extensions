@@ -1,0 +1,23 @@
+{
+	"name": "qwen-usage",
+	"private": true,
+	"type": "module",
+	"keywords": [
+		"pi-package"
+	],
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"scripts": {
+		"typecheck": "tsc -p ../../tsconfig.json",
+		"test": "node --test qwen-usage.test.mjs"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": ">=1.10.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-coding-agent": "1.10.0"
+	}
+}
