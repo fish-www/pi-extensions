@@ -3,6 +3,7 @@
 `packages/` 下每个目录是独立的 Pi 包。Pi 直接加载 TypeScript，无需构建。
 
 - [compaction](packages/compaction/)：为自动压缩和 `/compact` 指定模型或补充提示。
+- [notify-sound](packages/notify-sound/)：Pi 结束响应、提问或等待权限审批时播放本地提示音。
 - [telegram-ask-user](packages/telegram-ask-user/)：在 Telegram 回答 Pi 终端的选择题。
 - [qwen-usage](packages/qwen-usage/)：查询并显示 Qwen Token Plan 个人计划额度。
 - [answer-jump](packages/answer-jump/)：在用户提问和正式回答锚点之间跳转。
@@ -21,6 +22,7 @@ pnpm test
 
 ```sh
 pi install "$PWD/packages/compaction"
+pi install "$PWD/packages/notify-sound"
 pi install "$PWD/packages/telegram-ask-user"
 pi install "$PWD/packages/qwen-usage"
 pi install "$PWD/packages/answer-jump"
