@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+import { spawn } from "node:child_process";
+import { readdirSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
+import { homedir } from "node:os";
+import { isAbsolute, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+function openInIdea(file) {
+	const config = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "JetBrains");
+	const path = realpathSync(file);
+	for (const name of readdirSync(config)) {
+		if (!/^IntelliJIdea\d/.test(name)) continue;
+		const dir = join(config, name);
+		try {
+			const pid = readFileSync(join(dir, ".lock"), "utf8").trim();
+			if (!/^[1-9]\d*$/.test(pid) || !readlinkSync(`/proc/${pid}/exe`).endsWith("/bin/idea")) continue;
+			const xml = readFileSync(join(dir, "options/recentProjects.xml"), "utf8");
+			const entries = /<entry key="([^"]+)">\s*<value>\s*<RecentProjectMetaInfo\b[^>]*\sopened="true"/g;
+			for (const [, key] of xml.matchAll(entries)) {
+				const root = key.replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">")
+					.replaceAll("&apos;", "'").replaceAll("&amp;", "&").replace(/^\$USER_HOME\$\//, () => `${homedir()}/`);
+				if (!isAbsolute(root)) continue;
+				try {
+					if (path.startsWith(`${realpathSync(root)}/`)) return true;
+				} catch {
+					// A previously opened project may no longer exist.
+				}
+			}
+		} catch {
+			// Ignore inactive versions and unreadable project records.
+		}
+	}
+	return false;
+}
+
+function editor(target) {
+	const match = /^file:\/\/\/(?!\/)[^?#\\\r\n\t]+(?:#L([1-9]\d*))?$/.exec(target);
+	if (!match) return;
+	const line = match[1];
+	if (line && !Number.isSafeInteger(Number(line))) return;
+	let file;
+	try {
+		file = fileURLToPath(target);
+		if (!statSync(file).isFile()) return;
+	} catch {
+		return;
+	}
+	try {
+		if (openInIdea(file)) {
+			const idea = join(homedir(), ".local/share/JetBrains/Toolbox/scripts/idea");
+			return [idea, line ? ["--line", line, file] : [file]];
+		}
+	} catch {
+		// Missing configuration is equivalent to no open project.
+	}
+	if (line) return ["code", ["--goto", `${file}:${line}`]];
+}
+
+const args = process.argv.slice(2);
+const [command, argv] = (args.length === 1 && editor(args[0])) || ["/usr/bin/xdg-open", args];
+spawn(command, argv, { stdio: "ignore" })
+	.on("error", () => {
+		process.exitCode = 1;
+	})
+	.on("exit", (code) => {
+		process.exitCode = code ?? 1;
+	});
